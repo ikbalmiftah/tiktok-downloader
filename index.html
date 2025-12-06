@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Tools</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #020617;
+      padding: 24px;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      border: 1px solid #1f2937;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    p {
+      margin-top: 0;
+      font-size: 14px;
+      color: #9ca3af;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #374151;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 14px;
+      box-sizing: border-box;
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+    input:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px #38bdf8;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 600;
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      color: white;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    small {
+      display: block;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #6b7280;
+    }
+    #status {
+      margin-top: 16px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>TikTok Tools (Demo)</h1>
+  <p>Tempel link TikTok kamu di sini. Fitur download harus mengikuti aturan TikTok & hak cipta.</p>
+
+  <label for="tiktokUrl" style="font-size:13px;">Link TikTok</label>
+  <input id="tiktokUrl" placeholder="https://www.tiktok.com/@user/video/..." />
+
+  <button id="btnProcess" onclick="processLink()">
+    Proses Link (UI Demo)
+  </button>
+
+  <div id="status"></div>
+
+  <small>
+    Catatan: Halaman ini hanya contoh tampilan (UI). Fitur download video harus dibuat dengan
+    API yang legal dan sesuai Terms of Service TikTok.
+  </small>
+</div>
+
+<script>
+  function processLink() {
+    const input = document.getElementById('tiktokUrl');
+    const status = document.getElementById('status');
+    const btn = document.getElementById('btnProcess');
+
+    const url = input.value.trim();
+    if (!url) {
+      alert("Masukkan link TikTok dulu.");
+      return;
+    }
+
+    // Di sini nantinya kamu bisa panggil API legal milikmu sendiri.
+    // Untuk sekarang, cuma simulasi saja.
+    btn.disabled = true;
+    status.textContent = "Memproses link (simulasi)...";
+
+    setTimeout(() => {
+      status.innerHTML = `
+        Link yang kamu masukkan:<br>
+        <code>${url}</code><br><br>
+        Di tahap berikutnya, kamu bisa hubungkan ini ke API yang LEGAL & sesuai aturan
+        untuk mengambil informasi video (bukan bajakan).
+      `;
+      btn.disabled = false;
+    }, 1200);
+  }
+</script>
+
+</body>
+</html>
